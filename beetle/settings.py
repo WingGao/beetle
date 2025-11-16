@@ -1,5 +1,6 @@
 import os
 import logging
+import logging.config
 
 APP_NAME = "beetle"
 
@@ -22,7 +23,7 @@ logging.config.dictConfig(
             },
         },
         "root": {
-            "level": "INFO",
+            "level": "DEBUG",
             "handlers": ["console"],
         },
     }
@@ -41,5 +42,6 @@ TORTOISE_ORM = {
 
 SYNCHRONIZER_COUNT = 5
 TASK_POLL_INTERVAL = 60
-OPENLIST_HOST = os.environ["OPENLIST_HOST"]
-OPENLIST_TOKEN = os.environ["OPENLIST_TOKEN"]
+OPENLIST_HOST = os.environ.get("OPENLIST_HOST", "")
+OPENLIST_TOKEN = os.environ.get("OPENLIST_TOKEN", "")
+DEV = os.environ.get("BEETLE_DEV", "false") == "true"
